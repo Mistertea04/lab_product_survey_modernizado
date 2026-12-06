@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Encuesta de retroalimentación de productos de la marca Luxury.">
+    <title>Retroalimentación Marca Luxury</title>
+    <link rel="stylesheet" href="encuesta_producto.css">
+    <script src="encuesta_producto.js" defer></script>
+  </head>
+  <body>
+    <a class="enlace-saltar" href="#contenido">Saltar al contenido principal</a>
+
+    <!-- Encabezado del sitio: título + control de tema -->
+    <header class="encabezado-sitio">
+      <h1>Bienvenido a la Retroalimentación de la Marca Luxury</h1>
+      <button type="button" id="botonTema" class="boton-tema" aria-pressed="false">
+        <span id="textoTema">Modo oscuro</span>
+      </button>
+    </header>
+
+    <main id="contenido">
+      <!-- Sección 1: formulario -->
+      <section class="contenedor-encuesta" aria-labelledby="tituloFormulario">
+        <h2 id="tituloFormulario">Bríndanos tu Retroalimentación</h2>
+        <p class="nota-formulario">Todos los campos son obligatorios.</p>
+
+        <form id="formEncuesta" novalidate>
+          <fieldset>
+            <legend>Tus datos</legend>
+
+            <div class="grupo-campos">
+              <div class="campo">
+                <label for="nombre">Nombre</label>
+                <input type="text" id="nombre" name="nombre" placeholder="Tu nombre" autocomplete="name" required aria-describedby="error-nombre">
+                <p class="mensaje-error" id="error-nombre" aria-live="polite"></p>
+              </div>
+
+              <div class="campo">
+                <label for="edad">Edad</label>
+                <input type="number" id="edad" name="edad" placeholder="Tu edad" min="18" max="99" inputmode="numeric" required aria-describedby="error-edad">
+                <p class="mensaje-error" id="error-edad" aria-live="polite"></p>
+              </div>
+            </div>
+
+            <div class="campo">
+              <label for="correo">Correo</label>
+              <input type="email" id="correo" name="correo" placeholder="Tu correo" autocomplete="email" required aria-describedby="error-correo">
+              <p class="mensaje-error" id="error-correo" aria-live="polite"></p>
+            </div>
+
+            <div class="grupo-campos">
+              <div class="campo">
+                <label for="trabajo">Trabajo</label>
+                <input type="text" id="trabajo" name="trabajo" placeholder="Tu trabajo" autocomplete="organization-title" required aria-describedby="error-trabajo">
+                <p class="mensaje-error" id="error-trabajo" aria-live="polite"></p>
+              </div>
+
+              <div class="campo">
+                <label for="area">Área</label>
+                <input type="text" id="area" name="area" placeholder="Tu área" required aria-describedby="error-area">
+                <p class="mensaje-error" id="error-area" aria-live="polite"></p>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Tu opinión</legend>
+
+            <div class="campo">
+              <label for="tipoProducto">Tipo de producto</label>
+              <select id="tipoProducto" name="tipoProducto" required aria-describedby="error-tipoProducto">
+                <option value="">Selecciona un producto…</option>
+                <option value="perfume">Perfume</option>
+                <option value="crema">Crema</option>
+                <option value="aceites">Aceites</option>
+              </select>
+              <p class="mensaje-error" id="error-tipoProducto" aria-live="polite"></p>
+            </div>
+
+            <div class="campo">
+              <label for="textoRetroalimentacion">Retroalimentación</label>
+              <textarea id="textoRetroalimentacion" name="textoRetroalimentacion" rows="5" maxlength="500" placeholder="Escribe tu retroalimentación aquí" required aria-describedby="contadorCaracteres error-textoRetroalimentacion"></textarea>
+              <p class="contador" id="contadorCaracteres">0 / 500 caracteres (mínimo 10)</p>
+              <p class="mensaje-error" id="error-textoRetroalimentacion" aria-live="polite"></p>
+            </div>
+          </fieldset>
+
+          <button type="submit" id="botonEnviar">Revisar y enviar</button>
+          <p class="mensaje-estado" id="mensajeEstado" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+
+      <!-- Sección 2: historial persistente (localStorage) -->
+      <section class="contenedor-encuesta" id="informacionUsuario" aria-labelledby="tituloHistorial">
+        <div class="cabecera-historial">
+          <h2 id="tituloHistorial">Retroalimentaciones enviadas <span class="insignia" id="contadorRespuestas">0</span></h2>
+          <button type="button" id="botonBorrarTodo" class="boton-secundario boton-peligro" hidden>Borrar todo</button>
+        </div>
+        <p id="estadoVacio" class="estado-vacio">Aún no hay retroalimentaciones guardadas.</p>
+        <div id="listaRespuestas" class="lista-respuestas"></div>
+      </section>
+    </main>
+
+    <footer class="pie-sitio">
+      <p>Diseño Web II &middot; Actividad 2 &middot; Datos guardados solo en tu navegador (localStorage).</p>
+    </footer>
+
+    <!-- Diálogo de confirmación reutilizable (vista previa y eliminación) -->
+    <dialog id="dialogoConfirmacion" aria-labelledby="dialogoTitulo">
+      <form method="dialog" class="dialogo-contenido">
+        <h2 id="dialogoTitulo"></h2>
+        <div id="dialogoCuerpo"></div>
+        <div class="dialogo-acciones">
+          <button type="submit" value="cancelar" id="dialogoCancelar" class="boton-secundario"></button>
+          <button type="submit" value="aceptar" id="dialogoAceptar" class="boton-principal"></button>
+        </div>
+      </form>
+    </dialog>
+  </body>
+</html>

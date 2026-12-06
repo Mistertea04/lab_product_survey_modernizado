@@ -1,0 +1,524 @@
+/* ==========================================================================
+   Encuesta de producto — Marca Luxury
+   Modernización Actividad 2 (Diseño Web II)
+   Mejoras CSS: (1) variables CSS + tema claro/oscuro, (2) transiciones y
+   animaciones suaves, (3) diseño responsive con media queries.
+   ========================================================================== */
+
+/* ---------- 1. Variables CSS (esquema de colores unificado) ---------- */
+:root {
+    --color-fondo: #f4f6fb;
+    --color-superficie: #ffffff;
+    --color-superficie-suave: #f7f9fc;
+    --color-borde: #dbe2ef;
+    --color-texto: #34495e;
+    --color-titulo: #2d3a4b;
+    --color-primario: #3f72af;
+    --color-primario-hover: #2d3a4b;
+    --color-sobre-primario: #ffffff;
+    --color-error: #b3261e;
+    --color-error-fondo: #fdecea;
+    --color-exito: #1b6e3c;
+    --color-exito-fondo: #e6f4ea;
+    --sombra: 0 4px 16px rgba(0, 0, 0, 0.1);
+    --radio: 12px;
+    --radio-campo: 6px;
+    --transicion: 0.3s ease;
+    --fuente: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+}
+
+[data-theme="dark"] {
+    --color-fondo: #11161d;
+    --color-superficie: #1b222c;
+    --color-superficie-suave: #232c38;
+    --color-borde: #354154;
+    --color-texto: #d3dbe6;
+    --color-titulo: #f1f5fa;
+    --color-primario: #6ea8e6;
+    --color-primario-hover: #9cc4f0;
+    --color-sobre-primario: #0d1520;
+    --color-error: #ff8a80;
+    --color-error-fondo: #3a1f1d;
+    --color-exito: #7fd9a0;
+    --color-exito-fondo: #1a3324;
+    --sombra: 0 4px 16px rgba(0, 0, 0, 0.5);
+}
+
+/* ---------- Reset y base ---------- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--fuente);
+    color: var(--color-texto);
+    background-color: var(--color-fondo);
+    min-height: 100vh;
+    padding: 24px 20px 40px;
+    transition: background-color var(--transicion), color var(--transicion);
+}
+
+/* ---------- Accesibilidad ---------- */
+.enlace-saltar {
+    position: absolute;
+    left: 12px;
+    top: -60px;
+    background: var(--color-primario);
+    color: var(--color-sobre-primario);
+    padding: 10px 16px;
+    border-radius: var(--radio-campo);
+    z-index: 20;
+    transition: top var(--transicion);
+}
+
+.enlace-saltar:focus {
+    top: 12px;
+}
+
+:focus-visible {
+    outline: 3px solid var(--color-primario);
+    outline-offset: 2px;
+}
+
+/* ---------- Encabezado y pie ---------- */
+.encabezado-sitio {
+    max-width: 600px;
+    margin: 0 auto 28px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+}
+
+h1 {
+    color: var(--color-titulo);
+    text-align: center;
+    font-size: 1.75rem;
+    line-height: 1.25;
+}
+
+h2 {
+    color: var(--color-titulo);
+    font-size: 1.4rem;
+}
+
+.pie-sitio {
+    max-width: 600px;
+    margin: 28px auto 0;
+    text-align: center;
+    font-size: 0.85rem;
+    color: var(--color-texto);
+    opacity: 0.8;
+}
+
+/* ---------- Contenedores ---------- */
+main {
+    display: grid;
+    gap: 28px;
+}
+
+.contenedor-encuesta {
+    width: 100%;
+    max-width: 600px;
+    margin: 0 auto;
+    background: var(--color-superficie);
+    border-radius: var(--radio);
+    box-shadow: var(--sombra);
+    padding: 28px;
+    transition: background-color var(--transicion), box-shadow var(--transicion);
+}
+
+.contenedor-encuesta > h2 {
+    text-align: center;
+    margin-bottom: 6px;
+}
+
+.nota-formulario {
+    text-align: center;
+    font-size: 0.85rem;
+    margin-bottom: 22px;
+}
+
+/* ---------- Formulario ---------- */
+fieldset {
+    border: 1px solid var(--color-borde);
+    border-radius: var(--radio-campo);
+    padding: 18px 18px 4px;
+    margin-bottom: 20px;
+}
+
+legend {
+    padding: 0 8px;
+    font-weight: 700;
+    color: var(--color-primario);
+    font-size: 0.95rem;
+}
+
+.grupo-campos {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0 16px;
+}
+
+.campo {
+    margin-bottom: 14px;
+}
+
+label {
+    display: block;
+    color: var(--color-texto);
+    font-weight: 600;
+    margin-bottom: 6px;
+    font-size: 0.95rem;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="number"],
+select,
+textarea {
+    width: 100%;
+    padding: 12px;
+    font-family: inherit;
+    font-size: 1rem;
+    color: var(--color-titulo);
+    border: 2px solid var(--color-borde);
+    border-radius: var(--radio-campo);
+    background-color: var(--color-superficie-suave);
+    transition: border-color var(--transicion), background-color var(--transicion), box-shadow var(--transicion);
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: var(--color-primario);
+    background-color: var(--color-superficie);
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(63, 114, 175, 0.25);
+}
+
+select {
+    cursor: pointer;
+}
+
+textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+/* Estados de validación */
+[aria-invalid="true"] {
+    border-color: var(--color-error);
+    background-color: var(--color-error-fondo);
+}
+
+.mensaje-error {
+    color: var(--color-error);
+    font-size: 0.85rem;
+    min-height: 1.1em;
+    margin-top: 4px;
+    font-weight: 600;
+}
+
+.contador {
+    font-size: 0.8rem;
+    text-align: right;
+    margin-top: 4px;
+    opacity: 0.85;
+}
+
+.contador.contador-limite {
+    color: var(--color-error);
+    font-weight: 700;
+    opacity: 1;
+}
+
+/* ---------- Botones ---------- */
+#botonEnviar,
+.boton-principal {
+    background-color: var(--color-primario);
+    color: var(--color-sobre-primario);
+    border: none;
+    border-radius: var(--radio-campo);
+    padding: 14px 28px;
+    font-size: 1rem;
+    font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
+    transition: background-color var(--transicion), transform var(--transicion);
+}
+
+#botonEnviar {
+    width: 100%;
+    margin-top: 4px;
+}
+
+#botonEnviar:hover,
+.boton-principal:hover {
+    background-color: var(--color-primario-hover);
+    transform: translateY(-1px);
+}
+
+#botonEnviar:active,
+.boton-principal:active {
+    transform: translateY(0);
+}
+
+.boton-secundario,
+.boton-tema {
+    background: transparent;
+    color: var(--color-primario);
+    border: 2px solid var(--color-primario);
+    border-radius: var(--radio-campo);
+    padding: 8px 16px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    font-family: inherit;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background-color var(--transicion), color var(--transicion);
+}
+
+.boton-secundario:hover,
+.boton-tema:hover {
+    background-color: var(--color-primario);
+    color: var(--color-sobre-primario);
+}
+
+.boton-peligro {
+    color: var(--color-error);
+    border-color: var(--color-error);
+}
+
+.boton-peligro:hover {
+    background-color: var(--color-error);
+    color: var(--color-superficie);
+}
+
+/* ---------- Mensaje de estado ---------- */
+.mensaje-estado {
+    margin-top: 14px;
+    text-align: center;
+    font-weight: 600;
+    border-radius: var(--radio-campo);
+}
+
+.mensaje-estado.visible {
+    padding: 10px 14px;
+    color: var(--color-exito);
+    background: var(--color-exito-fondo);
+    animation: aparecer 0.4s ease both;
+}
+
+/* ---------- Historial ---------- */
+.cabecera-historial {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+}
+
+.insignia {
+    display: inline-block;
+    min-width: 1.8em;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: var(--color-primario);
+    color: var(--color-sobre-primario);
+    font-size: 0.85rem;
+    text-align: center;
+    vertical-align: middle;
+}
+
+.estado-vacio {
+    text-align: center;
+    padding: 18px 0;
+    font-style: italic;
+}
+
+.lista-respuestas {
+    display: grid;
+    gap: 16px;
+}
+
+.respuesta {
+    background-color: var(--color-superficie-suave);
+    border: 1px solid var(--color-borde);
+    border-radius: 8px;
+    padding: 20px;
+    animation: aparecer 0.45s ease both;
+    transition: border-color var(--transicion), transform var(--transicion);
+}
+
+.respuesta:hover {
+    border-color: var(--color-primario);
+    transform: translateY(-2px);
+}
+
+.respuesta header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 8px;
+}
+
+.respuesta h3 {
+    color: var(--color-titulo);
+    font-size: 1.05rem;
+}
+
+.respuesta time {
+    font-size: 0.8rem;
+    opacity: 0.85;
+}
+
+.respuesta dl {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: 4px 12px;
+    font-size: 0.92rem;
+    margin: 10px 0;
+}
+
+.respuesta dt {
+    font-weight: 600;
+    color: var(--color-titulo);
+}
+
+.respuesta dd {
+    overflow-wrap: anywhere;
+}
+
+.respuesta blockquote {
+    border-left: 4px solid var(--color-primario);
+    padding: 4px 0 4px 12px;
+    margin: 12px 0;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.respuesta footer {
+    text-align: right;
+}
+
+/* ---------- Diálogo de confirmación ---------- */
+dialog {
+    margin: auto;
+    width: min(92vw, 460px);
+    border: none;
+    border-radius: var(--radio);
+    padding: 0;
+    background: var(--color-superficie);
+    color: var(--color-texto);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
+}
+
+dialog[open] {
+    animation: aparecer 0.3s ease both;
+}
+
+dialog::backdrop {
+    background: rgba(10, 15, 25, 0.6);
+}
+
+.dialogo-contenido {
+    padding: 24px;
+}
+
+.dialogo-contenido h2 {
+    margin-bottom: 14px;
+    font-size: 1.2rem;
+}
+
+#dialogoCuerpo dl {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: 6px 12px;
+    font-size: 0.92rem;
+}
+
+#dialogoCuerpo dt {
+    font-weight: 600;
+    color: var(--color-titulo);
+}
+
+#dialogoCuerpo dd {
+    overflow-wrap: anywhere;
+}
+
+.dialogo-acciones {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 22px;
+}
+
+/* ---------- Animaciones ---------- */
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* ---------- 3. Diseño responsive (mobile-first) ---------- */
+@media (min-width: 641px) {
+    body {
+        padding: 40px 20px 48px;
+    }
+
+    h1 {
+        font-size: 2rem;
+    }
+
+    .encabezado-sitio {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 20px;
+    }
+
+    .encabezado-sitio h1 {
+        text-align: left;
+    }
+
+    .grupo-campos {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .contenedor-encuesta {
+        padding: 35px;
+    }
+}
+
+@media (max-width: 400px) {
+    .contenedor-encuesta {
+        padding: 20px 16px;
+    }
+
+    .respuesta dl,
+    #dialogoCuerpo dl {
+        grid-template-columns: 1fr;
+    }
+
+    .dialogo-acciones {
+        flex-direction: column-reverse;
+    }
+}
